@@ -11,6 +11,7 @@ dependencies = [
     "sqlalchemy>=2.0",             # ORM / database toolkit
     "psycopg[binary]>=3.2",        # PostgreSQL driver (psycopg 3)
     "alembic>=1.13",               # Database schema migrations
+    "openai>=3.0",                 # OpenAI SDK (also works with OpenAI-compatible providers)
 ]
 
 [project.optional-dependencies]
