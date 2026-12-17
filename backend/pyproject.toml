@@ -1,0 +1,45 @@
+[project]
+name = "capefix-backend"
+version = "0.1.0"
+description = "FastAPI backend for the CapeFix AI Assistant"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "fastapi>=0.115",              # Web framework
+    "uvicorn[standard]>=0.30",     # ASGI server that runs FastAPI
+    "pydantic-settings>=2.7",      # Typed, validated settings from env vars
+    "sqlalchemy>=2.0",             # ORM / database toolkit
+    "psycopg[binary]>=3.2",        # PostgreSQL driver (psycopg 3)
+    "alembic>=1.13",               # Database schema migrations
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0",                 # Test runner
+    "httpx2>=2.18",                # HTTP client used by FastAPI's TestClient
+    "ruff>=0.6",                   # Linter + formatter
+]
+
+[build-system]
+requires = ["setuptools>=69"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+include = ["app*"]
+
+# ---------------------------------------------------------------------------
+# Tool configuration
+# ---------------------------------------------------------------------------
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+markers = [
+    "integration: tests that need a running PostgreSQL database",
+]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.ruff.lint]
+# E/F: errors, I: import sorting, B: likely bugs, UP: modern syntax, SIM: simplifications
+select = ["E", "F", "I", "B", "UP", "SIM"]
