@@ -14,3 +14,4 @@ supersedes the old one.
 | 0002 | [Hybrid agent for chat handling](0002-hybrid-agent-for-chat.md)   | Accepted |
 | 0003 | [Database and auth hosting](0003-database-and-auth-hosting.md)    | Accepted |
 | 0004 | [Request-only appointments](0004-request-only-appointments.md)    | Accepted |
+| 0005 | [Synchronous database access](0005-synchronous-database-access.md) | Accepted |
