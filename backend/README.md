@@ -36,6 +36,32 @@ uvicorn app.main:app --reload
 - Health check: <http://localhost:8000/api/v1/health>
 - Interactive API docs: <http://localhost:8000/docs> (disabled in production)
 
+## AI provider
+
+By default `LLM_PROVIDER=fake`: the assistant returns a placeholder reply, which
+costs nothing and works offline. To use a real model, set in `.env`:
+
+```bash
+LLM_PROVIDER=openai
+OPENAI_API_KEY=your-key-here
+LLM_MODEL=a-small-chat-model       # check your provider's current model names
+# OPENAI_BASE_URL=https://...      # only for an OpenAI-compatible provider
+```
+
+Set a monthly spending limit in your provider's dashboard. Tests always use
+the fake provider, whatever `.env` says.
+
+## Chat API
+
+| Method & path                              | Purpose                          |
+|--------------------------------------------|----------------------------------|
+| `POST /api/v1/conversations`               | Start a chat; returns `id` + `token` |
+| `GET  /api/v1/conversations/{id}/messages` | List messages (oldest first)     |
+| `POST /api/v1/conversations/{id}/messages` | Send `{"content": "..."}`; returns your message and the reply |
+
+After starting a conversation, send its token in the `X-Conversation-Token`
+header. Try it interactively at <http://localhost:8000/docs>.
+
 ## Tests
 
 ```bash
@@ -75,8 +101,11 @@ backend/
 │   ├── core/              # Config, database, logging
 │   ├── services/          # Business logic (no HTTP, no SQL details)
 │   ├── repositories/      # Database queries
-│   ├── models/            # SQLAlchemy ORM models
-│   └── ai/                # LLM client, prompts, RAG, tools
+│   ├── models/            # SQLAlchemy ORM models (database tables)
+│   ├── schemas/           # Pydantic request/response shapes (public API)
+│   └── ai/
+│       ├── llm/           # LLMClient interface + fake and OpenAI clients
+│       └── prompts.py     # System prompt and prompt building
 ├── migrations/            # Alembic migration scripts
 └── tests/
     ├── unit/              # Fast, no external services
