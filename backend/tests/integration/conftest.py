@@ -12,6 +12,7 @@ from sqlalchemy import Engine
 from sqlalchemy.exc import OperationalError
 from sqlalchemy.orm import Session
 
+from app.ai.llm import FakeLLMClient, get_llm_client
 from app.core.db import create_db_engine, get_db
 from tests.conftest import TEST_DATABASE_URL
 
@@ -64,8 +65,15 @@ def db_session(engine: Engine) -> Iterator[Session]:
 
 
 @pytest.fixture
-def client(app: FastAPI, db_session: Session) -> Iterator[TestClient]:
-    """HTTP client whose requests use the rolled-back test session."""
+def fake_llm() -> FakeLLMClient:
+    """A fake AI; tests can replace it or inspect ``fake_llm.calls``."""
+    return FakeLLMClient()
+
+
+@pytest.fixture
+def client(app: FastAPI, db_session: Session, fake_llm: FakeLLMClient) -> Iterator[TestClient]:
+    """HTTP client whose requests use the rolled-back test session and the fake AI."""
     app.dependency_overrides[get_db] = lambda: db_session
+    app.dependency_overrides[get_llm_client] = lambda: fake_llm
     with TestClient(app) as test_client:
         yield test_client

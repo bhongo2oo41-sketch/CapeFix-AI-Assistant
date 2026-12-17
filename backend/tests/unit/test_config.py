@@ -44,3 +44,23 @@ def test_is_production_flag(monkeypatch):
     monkeypatch.setenv("ENVIRONMENT", "production")
 
     assert load_settings().is_production is True
+
+
+def test_openai_provider_requires_api_key_and_model(monkeypatch):
+    monkeypatch.setenv("LLM_PROVIDER", "openai")
+    monkeypatch.delenv("OPENAI_API_KEY", raising=False)
+    monkeypatch.setenv("LLM_MODEL", "")  # Empty values count as missing
+
+    with pytest.raises(ValidationError, match="OPENAI_API_KEY, LLM_MODEL"):
+        load_settings()
+
+
+def test_api_key_is_hidden_when_settings_are_printed(monkeypatch):
+    monkeypatch.setenv("LLM_PROVIDER", "openai")
+    monkeypatch.setenv("OPENAI_API_KEY", "sk-super-secret")
+    monkeypatch.setenv("LLM_MODEL", "test-model")
+
+    settings = load_settings()
+
+    assert "sk-super-secret" not in repr(settings)
+    assert settings.openai_api_key.get_secret_value() == "sk-super-secret"

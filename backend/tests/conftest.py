@@ -20,6 +20,8 @@ TEST_DATABASE_URL = os.environ.get(
 # Real environment variables take priority over the .env file in pydantic-settings.
 os.environ["DATABASE_URL"] = TEST_DATABASE_URL
 os.environ["ENVIRONMENT"] = "test"
+# Tests must never call a real (paid) AI model, whatever your local .env says.
+os.environ["LLM_PROVIDER"] = "fake"
 
 from app.main import create_app  # noqa: E402  (must come after the env setup above)
 

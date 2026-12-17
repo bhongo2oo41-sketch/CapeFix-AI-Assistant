@@ -15,3 +15,4 @@ supersedes the old one.
 | 0003 | [Database and auth hosting](0003-database-and-auth-hosting.md)    | Accepted |
 | 0004 | [Request-only appointments](0004-request-only-appointments.md)    | Accepted |
 | 0005 | [Synchronous database access](0005-synchronous-database-access.md) | Accepted |
+| 0006 | [Anonymous conversation access tokens](0006-conversation-access-tokens.md) | Accepted |
