@@ -37,8 +37,10 @@ enquiries to a human, and gives the owner a dashboard of business performance.
 
 ```
 capefix-ai-assistant/
-├── backend/        # FastAPI application        (Phase 1)
-├── frontend/       # React + TypeScript app     (Phase 2)
+├── backend/            # FastAPI application  → see backend/README.md
+├── frontend/           # React + TypeScript app (Phase 2)
+├── infra/db/init/      # Local database init scripts
+├── docker-compose.yml  # Local PostgreSQL + pgvector
 └── docs/
     ├── ARCHITECTURE.md   # System design overview
     └── adr/              # Architecture Decision Records
@@ -47,7 +49,7 @@ capefix-ai-assistant/
 ## Roadmap
 
 - [x] **Phase 0** – Foundations: repository, conventions, architecture docs
-- [ ] **Phase 1** – Backend skeleton: FastAPI, config, database, migrations, tests
+- [x] **Phase 1** – Backend skeleton: FastAPI, config, database, migrations, tests
 - [ ] **Phase 2** – Basic chat: conversations API + simple React chat UI
 - [ ] **Phase 3** – Knowledge base & RAG with pgvector
 - [ ] **Phase 4** – AI tools: intent, extraction, leads, appointment requests
@@ -67,7 +69,8 @@ capefix-ai-assistant/
 
 ## Getting started
 
-Setup instructions will be added as each part of the stack is built.
+- **Backend:** see [`backend/README.md`](backend/README.md)
+- **Frontend:** coming in Phase 2
 
 ## Privacy
 
