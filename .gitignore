@@ -1,0 +1,37 @@
+# ---------------------------------------------------------------
+# Secrets & local config — NEVER commit real credentials.
+# Commit `.env.example` files (placeholders only) instead.
+# ---------------------------------------------------------------
+.env
+.env.*
+!.env.example
+
+# ---------------------------------------------------------------
+# Python (backend)
+# ---------------------------------------------------------------
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# ---------------------------------------------------------------
+# Node / Vite (frontend)
+# ---------------------------------------------------------------
+node_modules/
+dist/
+*.tsbuildinfo
+
+# ---------------------------------------------------------------
+# Editors & OS
+# ---------------------------------------------------------------
+.vscode/*
+!.vscode/extensions.json
+.idea/
+.DS_Store
+Thumbs.db
